@@ -61,6 +61,14 @@
             agenix.nixosModules.default
           ];
         };
+        homelab = nixpkgsServer.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = specialArgsServer;
+          modules = [
+            ./hosts/homelab/configuration.nix
+            agenix.nixosModules.default
+          ];
+        };
       };
     };
 }

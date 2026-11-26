@@ -170,11 +170,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794836246,
-        "narHash": "sha256-bUu9n6Qgg/7G6R4cn6bzMVB/ei7QXbSqg6NSr1nTH38=",
+        "lastModified": 1795653544,
+        "narHash": "sha256-5IZcgTHIT6n8Ovt4UbQ2WC+OYM5EBbttPDv7eIoVsAY=",
         "ref": "refs/heads/main",
-        "rev": "dd729095bb06b2138e2fbfef3feb3656abe8dcc8",
-        "revCount": 10,
+        "rev": "310baf7a6c66ffdfc922f8db07ad8b30cdbf12f1",
+        "revCount": 13,
         "type": "git",
         "url": "ssh://git@github.com/kubamik2/secrets.git"
       },
