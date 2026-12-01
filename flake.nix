@@ -26,12 +26,13 @@
     }@inputs:
     let
       agenixRegistry = import "${secrets}/agenixRegistry.nix";
+      vars = import "${secrets}/vars.nix";
       specialArgsPersonal = {
-        inherit inputs agenixRegistry;
+        inherit inputs agenixRegistry vars;
         helpers = import ./helpers nixpkgsPersonal.lib;
       };
       specialArgsServer = {
-        inherit inputs agenixRegistry;
+        inherit inputs agenixRegistry vars;
         helpers = import ./helpers nixpkgsServer.lib;
       };
     in

@@ -1,6 +1,8 @@
 {
   pkgs,
   agenixRegistry,
+  vars,
+  config,
   ...
 }:
 {
@@ -8,6 +10,7 @@
     # Include the results of the hardware scan.
     ./hardware.nix
     ../../modules/default.nix
+    ./modules
   ];
 
   modules = {
@@ -15,6 +18,13 @@
     programs = {
       nh.enable = true;
       eza.enable = true;
+      agenix = {
+        enable = true;
+        enabledSecrets = [
+          "homepageVarPiholeAppPassword"
+          "acmeDuckdnsToken"
+        ];
+      };
     };
   };
 
@@ -34,13 +44,13 @@
     interfaces.enp0s31f6 = {
       ipv4.addresses = [
         {
-          address = "192.168.33.123";
+          address = vars.homelab.ipv4;
           prefixLength = 24;
         }
       ];
     };
     defaultGateway = {
-      address = "192.168.33.1";
+      address = vars.homelab.gateway;
       interface = "enp0s31f6";
     };
     nameservers = [ "8.8.8.8" ];
@@ -61,6 +71,25 @@
   environment.systemPackages = with pkgs; [
     neovim
   ];
+
+  services.nginx.enable = true;
+
+  # Open up ports needed for Nginx
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
+
+  # ACME config needed for SSL
+  security.acme = {
+    acceptTerms = true;
+    certs."${vars.homelab.domain}" = {
+      dnsProvider = "duckdns";
+      extraDomainNames = [ "*.${vars.homelab.domain}" ];
+      environmentFile = config.age.secrets.acmeDuckdnsToken.path;
+      group = "nginx";
+    };
+  };
 
   # OpenSSH
   services.openssh = {
