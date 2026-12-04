@@ -23,6 +23,7 @@
         enabledSecrets = [
           "homepageVarPiholeAppPassword"
           "acmeDuckdnsToken"
+          "vaultwardenAdminToken"
         ];
       };
     };

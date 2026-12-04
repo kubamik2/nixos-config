@@ -20,6 +20,7 @@
           "${vars.homelab.ipv4} nextcloud.arpa"
           "${vars.homelab.ipv4} pihole.arpa"
           "${vars.homelab.ipv4} dashboard.arpa"
+          "${vars.homelab.ipv4} vaultwarden.arpa"
         ];
       };
       webserver.api = {
