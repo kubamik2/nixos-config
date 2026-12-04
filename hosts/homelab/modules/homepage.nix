@@ -61,6 +61,12 @@
               ];
             };
           }
+          {
+            Vaultwarden = {
+              icon = "vaultwarden-light.svg";
+              href = "http://vaultwarden.arpa";
+            };
+          }
         ];
       }
     ];
