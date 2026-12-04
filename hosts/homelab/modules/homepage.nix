@@ -78,7 +78,7 @@
 
     "dashboard.arpa" = {
       locations."/" = {
-        return = "301 https://dashboard.${vars.homelab.domain}";
+        return = "301 https://dashboard.${vars.homelab.domain}$request_uri";
       };
     };
   };

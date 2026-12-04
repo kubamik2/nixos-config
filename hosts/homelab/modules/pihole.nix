@@ -59,7 +59,7 @@
 
     "pihole.arpa" = {
       locations."/" = {
-        return = "301 https://pihole.${vars.homelab.domain}";
+        return = "301 https://pihole.${vars.homelab.domain}$request_uri";
       };
     };
   };

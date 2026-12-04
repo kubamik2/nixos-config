@@ -32,7 +32,7 @@
     };
     "nextcloud.arpa" = {
       locations."/" = {
-        return = "301 https://nextcloud.${vars.homelab.domain}";
+        return = "301 https://nextcloud.${vars.homelab.domain}$request_uri";
       };
     };
   };
