@@ -71,13 +71,13 @@
         "type": "github"
       }
     },
-    "nixpkgsPersonal": {
+    "nixpkgsHomelab": {
       "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -87,7 +87,7 @@
         "type": "github"
       }
     },
-    "nixpkgsServer": {
+    "nixpkgsPersonal": {
       "locked": {
         "lastModified": 1794537146,
         "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
@@ -161,8 +161,8 @@
       "inputs": {
         "agenix": "agenix",
         "nix-templates": "nix-templates",
+        "nixpkgsHomelab": "nixpkgsHomelab",
         "nixpkgsPersonal": "nixpkgsPersonal",
-        "nixpkgsServer": "nixpkgsServer",
         "nixvim-config": "nixvim-config",
         "secrets": "secrets"
       }
@@ -170,11 +170,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1794836246,
-        "narHash": "sha256-bUu9n6Qgg/7G6R4cn6bzMVB/ei7QXbSqg6NSr1nTH38=",
+        "lastModified": 1796340546,
+        "narHash": "sha256-EaBIB7VV+j9SoWcU/hmxflF67/FzCUyE7vwd6O70o5s=",
         "ref": "refs/heads/main",
-        "rev": "dd729095bb06b2138e2fbfef3feb3656abe8dcc8",
-        "revCount": 10,
+        "rev": "9a3c5150857d6ebdd0367346bc5220718ee297c0",
+        "revCount": 22,
         "type": "git",
         "url": "ssh://git@github.com/kubamik2/secrets.git"
       },

@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgsPersonal.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgsServer.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgsHomelab.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixvim-config.url = "github:kubamik2/nixvim-config";
     nix-templates.url = "github:kubamik2/nix-templates";
@@ -18,7 +18,7 @@
     {
       self,
       nixpkgsPersonal,
-      nixpkgsServer,
+      nixpkgsHomelab,
       nixvim-config,
       nix-templates,
       secrets,
@@ -26,20 +26,17 @@
     }@inputs:
     let
       agenixRegistry = import "${secrets}/agenixRegistry.nix";
-      specialArgsPersonal = {
-        inherit inputs agenixRegistry;
-        helpers = import ./helpers nixpkgsPersonal.lib;
-      };
-      specialArgsServer = {
-        inherit inputs agenixRegistry;
-        helpers = import ./helpers nixpkgsServer.lib;
+      vars = import "${secrets}/vars.nix";
+      buildSpecialArgs = nixpkgs: {
+        inherit inputs agenixRegistry vars;
+        helpers = import ./helpers nixpkgs.lib;
       };
     in
     {
       nixosConfigurations = {
         desktop = nixpkgsPersonal.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = specialArgsPersonal;
+          specialArgs = buildSpecialArgs nixpkgsPersonal;
           modules = [
             ./hosts/desktop/configuration.nix
             agenix.nixosModules.default
@@ -47,17 +44,17 @@
         };
         laptop = nixpkgsPersonal.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = specialArgsPersonal;
+          specialArgs = buildSpecialArgs nixpkgsPersonal;
           modules = [
             ./hosts/laptop/configuration.nix
             agenix.nixosModules.default
           ];
         };
-        rpi4 = nixpkgsServer.lib.nixosSystem {
-          system = "aarch64-linux";
-          specialArgs = specialArgsServer;
+        homelab = nixpkgsHomelab.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = buildSpecialArgs nixpkgsPersonal;
           modules = [
-            ./hosts/rpi4/configuration.nix
+            ./hosts/homelab/configuration.nix
             agenix.nixosModules.default
           ];
         };

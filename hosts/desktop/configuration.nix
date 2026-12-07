@@ -29,7 +29,9 @@
         enable = true;
         brother.enable = true;
       };
-      servers.rpi4.enable = true;
+      servers = {
+        homelab.enable = true;
+      };
       github.enable = true;
     };
   };
