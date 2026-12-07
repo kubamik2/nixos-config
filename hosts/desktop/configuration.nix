@@ -85,6 +85,9 @@
     filezilla
     tmux
     arduino-ide
+    intellij-idea
+    antigravity-cli
+    antigravity-hub
 
     # Gaming
     prismlauncher
@@ -156,6 +159,14 @@
     settings = {
       PasswordAuthentication = false;
       PermitRootLogin = "no";
+    };
+  };
+
+  virtualisation.docker = {
+    enable = false;
+    rootless = {
+      enable = true;
+      setSocketVariable = true;
     };
   };
 
