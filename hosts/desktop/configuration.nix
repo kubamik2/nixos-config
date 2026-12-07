@@ -91,6 +91,7 @@
 
     # Gaming
     prismlauncher
+    vintagestory
 
     # Graphics
     gimp
