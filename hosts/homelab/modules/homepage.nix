@@ -44,13 +44,13 @@
           {
             Nextcloud = {
               icon = "nextcloud-white.svg";
-              href = "http://nextcloud.arpa";
+              href = "http://nextcloud.${vars.homelab.domain}";
             };
           }
           {
             Pihole = {
               icon = "pi-hole.svg";
-              href = "http://pihole.arpa";
+              href = "http://pihole.${vars.homelab.domain}";
               widgets = [
                 {
                   type = "pihole";
@@ -64,7 +64,7 @@
           {
             Vaultwarden = {
               icon = "vaultwarden-light.svg";
-              href = "http://vaultwarden.arpa";
+              href = "http://vaultwarden.${vars.homelab.domain}";
             };
           }
         ];
