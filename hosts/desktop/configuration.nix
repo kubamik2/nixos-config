@@ -30,7 +30,6 @@
         brother.enable = true;
       };
       servers = {
-        rpi4.enable = true;
         homelab.enable = true;
       };
       github.enable = true;
