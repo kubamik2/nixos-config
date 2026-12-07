@@ -8,6 +8,7 @@
   imports = [
     ./hardware.nix
     ./wakeupFix.nix
+    ./discordFix.nix
     ../../modules/default.nix
   ];
 

@@ -2,6 +2,7 @@
   inputs = {
     nixpkgsPersonal.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgsHomelab.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgsStable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nixvim-config.url = "github:kubamik2/nixvim-config";
     nix-templates.url = "github:kubamik2/nix-templates";
@@ -19,6 +20,7 @@
       self,
       nixpkgsPersonal,
       nixpkgsHomelab,
+      nixpkgsStable,
       nixvim-config,
       nix-templates,
       secrets,
