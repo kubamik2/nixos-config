@@ -27,11 +27,23 @@
   fileSystems."/mnt/hdd" =
     { device = "/dev/disk/by-uuid/170aa95e-fd74-4a54-8dd2-2393a4a1d48e";
       fsType = "btrfs";
+      options = [
+        "defaults"
+        "X-mount.owner=root"
+        "X-mount.group=root"
+        "X-mount.mode=0755"
+      ];
     };
 
   fileSystems."/mnt/ssd" =
     { device = "/dev/disk/by-uuid/f7bb1968-e54f-47af-a792-3271906de322";
       fsType = "btrfs";
+      options = [
+        "defaults"
+        "X-mount.owner=root"
+        "X-mount.group=root"
+        "X-mount.mode=0755"
+      ];
     };
 
   swapDevices =
