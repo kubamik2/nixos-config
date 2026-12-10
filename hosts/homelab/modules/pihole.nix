@@ -46,21 +46,4 @@
     enable = true;
     ports = [ "127.0.0.1:8081" ];
   };
-
-  # Nginx reverse proxy
-  services.nginx.virtualHosts = {
-    "pihole.${vars.homelab.domain}" = {
-      forceSSL = true;
-      useACMEHost = "${vars.homelab.domain}";
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:8081";
-      };
-    };
-
-    "pihole.arpa" = {
-      locations."/" = {
-        return = "301 https://pihole.${vars.homelab.domain}$request_uri";
-      };
-    };
-  };
 }

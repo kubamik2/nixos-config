@@ -23,19 +23,4 @@
   systemd.tmpfiles.rules = [
     "d ${config.services.vaultwarden.backupDir} 0700 vaultwarden vaultwarden -"
   ];
-
-  # Nginx reverse proxy
-  services.nginx.virtualHosts = {
-    "vaultwarden.${vars.homelab.domain}" = {
-      forceSSL = true;
-      useACMEHost = "${vars.homelab.domain}";
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:${toString config.services.vaultwarden.config.ROCKET_PORT}";
-      };
-    };
-
-    "vaultwarden.arpa" = {
-      locations."/".return = "301 https://vaultwarden.${vars.homelab.domain}$request_uri";
-    };
-  };
 }

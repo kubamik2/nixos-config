@@ -74,25 +74,6 @@
     neovim
   ];
 
-  services.nginx.enable = true;
-
-  # Open up ports needed for Nginx
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-  ];
-
-  # ACME config needed for SSL
-  security.acme = {
-    acceptTerms = true;
-    certs."${vars.homelab.domain}" = {
-      dnsProvider = "duckdns";
-      extraDomainNames = [ "*.${vars.homelab.domain}" ];
-      environmentFile = config.age.secrets.acmeDuckdnsToken.path;
-      group = "nginx";
-    };
-  };
-
   # OpenSSH
   services.openssh = {
     enable = true;

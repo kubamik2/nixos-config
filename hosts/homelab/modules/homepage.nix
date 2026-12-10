@@ -71,21 +71,4 @@
       }
     ];
   };
-
-  # Nginx reverse proxy
-  services.nginx.virtualHosts = {
-    "dashboard.${vars.homelab.domain}" = {
-      forceSSL = true;
-      useACMEHost = "${vars.homelab.domain}";
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:8082";
-      };
-    };
-
-    "dashboard.arpa" = {
-      locations."/" = {
-        return = "301 https://dashboard.${vars.homelab.domain}$request_uri";
-      };
-    };
-  };
 }

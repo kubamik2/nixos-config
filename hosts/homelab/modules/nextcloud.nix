@@ -23,17 +23,4 @@
       ];
     };
   };
-
-  # Nginx reverse proxy
-  services.nginx.virtualHosts = {
-    "nextcloud.${vars.homelab.domain}" = {
-      forceSSL = true;
-      useACMEHost = "${vars.homelab.domain}";
-    };
-    "nextcloud.arpa" = {
-      locations."/" = {
-        return = "301 https://nextcloud.${vars.homelab.domain}$request_uri";
-      };
-    };
-  };
 }
