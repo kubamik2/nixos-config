@@ -24,6 +24,7 @@
           "homepageVarPiholeAppPassword"
           "acmeDuckdnsToken"
           "vaultwardenAdminToken"
+          "homelabNextcloudResticPassword"
         ];
       };
     };

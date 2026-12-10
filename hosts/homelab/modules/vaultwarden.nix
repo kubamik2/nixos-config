@@ -9,7 +9,7 @@
     enable = true;
     domain = "vaultwarden.${vars.homelab.domain}";
     environmentFile = config.age.secrets.vaultwardenAdminToken.path;
-    backupDir = "/mnt/ssd/vaultwarden/backups";
+    backupDir = "/mnt/ssd/vaultwarden-backups";
     config = {
       SIGNUPS_ALLOWED = false;
       ROCKET_ADDRESS = "127.0.0.1";
@@ -18,6 +18,11 @@
       DATA_FOLDER = "/var/lib/vaultwarden";
     };
   };
+
+  # Create directory for backups
+  systemd.tmpfiles.rules = [
+    "d ${config.services.vaultwarden.backupDir} 0700 vaultwarden vaultwarden -"
+  ];
 
   # Nginx reverse proxy
   services.nginx.virtualHosts = {
